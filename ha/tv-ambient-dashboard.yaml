@@ -1,0 +1,38 @@
+# Paste into: your TV dashboard > Edit dashboard > three dots > Raw configuration editor
+# Replace every entity ID with your own (Developer tools > States lists them).
+# A tile whose entity does not exist is simply not shown.
+views:
+  - title: TV
+    path: "0"
+    panel: true
+    cards:
+      - type: custom:tv-ambient-card
+        title: ""                      # optional place name
+        weather: weather.home
+        outside_temp: sensor.outside_temperature
+        outside_humidity: sensor.outside_humidity
+        rooms:
+          - name: Living room
+            temp: sensor.living_room_temperature
+            humidity: sensor.living_room_humidity
+          - name: Bedroom
+            temp: sensor.bedroom_temperature
+            humidity: sensor.bedroom_humidity
+        freezer: sensor.freezer_temperature
+        freezer_alert_above: 15        # use about -10 if you work in Celsius
+        electric_day: sensor.electricity_today
+        electric_month: sensor.electricity_this_month
+        electric_rate: input_number.electricity_rate
+        furnace_runtime: sensor.furnace_runtime_today
+        furnace_gas: sensor.furnace_gas_today
+        cars:
+          - name: Car
+            battery: sensor.car_battery
+            range: sensor.car_range
+            charging: sensor.car_charging_state
+        media_players:
+          - media_player.living_room
+        solo_with: []                  # speaker groups that should hide "Now playing"
+        hide: []                       # for example [energy, cars]
+        dim_start: "23:00"             # "" turns overnight dimming off
+        dim_end: "06:00"
