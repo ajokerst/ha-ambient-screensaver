@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-12-24
+
+- Kitchen card: the "leave by" line no longer starts with a stray dot.
+
 ## 1.0.0 - 2026-12-23 - First public version
 
 App version 1.1.

@@ -499,12 +499,12 @@ class KitchenAmbientCard extends HTMLElement {
       if (Number.isFinite(dur) && arrive != null) {
         const lm = arrive - Math.ceil(dur) - 2;
         const lh = Math.floor(lm / 60), lmn = ((lm % 60) + 60) % 60;
-        leave = ` · leave by ${((lh + 11) % 12) + 1}:${String(lmn).padStart(2, "0")} ${lh < 12 ? "AM" : "PM"} for ${c.arrive_by}`;
+        leave = `leave by ${((lh + 11) % 12) + 1}:${String(lmn).padStart(2, "0")} ${lh < 12 ? "AM" : "PM"} for ${c.arrive_by}`;
       }
       const dist = cm.attributes.distance != null ? `${Math.round(cm.attributes.distance)} mi` : "";
       commute = `<div class="card"><p class="lbl">${kesc(c.commute_label)} · now</p>
         <p class="big">${Number.isFinite(dur) ? Math.round(dur) : "--"}<span>min</span></p>
-        <p class="sub">${cm.attributes.route ? "via " + kesc(cm.attributes.route) : ""}${kesc(leave)}</p>
+        <p class="sub">${[cm.attributes.route ? "via " + kesc(cm.attributes.route) : "", leave].filter(Boolean).join(" · ")}</p>
         ${dist ? `<div class="chips"><span class="chip">${dist}</span></div>` : ""}</div>`;
     }
 

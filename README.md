@@ -4,6 +4,12 @@ This is a small Android screensaver app that shows a Home Assistant dashboard, p
 
 Not affiliated with Home Assistant, Amazon or Samsung.
 
+![The TV card: time, weather, room temperatures, energy, car charge and a seven-day forecast](docs/screenshots/tv.png)
+
+![The kitchen card by day and by night](docs/screenshots/kitchen.png)
+
+*Sample readings.*
+
 | Part | What it is |
 |---|---|
 | `app/` | Android app "HA Screensaver" (`io.github.ajokerst.hatvdream`). A system screensaver that shows one web page, and a setup screen for signing in |

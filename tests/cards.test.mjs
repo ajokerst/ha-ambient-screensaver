@@ -129,3 +129,11 @@ test("no camera or calendar is read unless configured", () => {
   const on = kitchen({ "camera.front_door": st("idle", { entity_picture: "/api/x" }) }, { doorbell: "camera.front_door" });
   assert.ok(on.includes("/api/x?t="));
 });
+
+test("kitchen commute line has a dot only between two parts", () => {
+  const at = (route) => card("kitchen-ambient-card.js", "kitchen-ambient-card",
+    { "sensor.commute_time": st(24, route ? { route } : {}) },
+    { commute_from: "00:00", commute_until: "23:59", commute_days: [0, 1, 2, 3, 4, 5, 6], arrive_by: "13:00" }).html;
+  assert.match(at(""), /<p class="sub">leave by 12:34 PM for 13:00<\/p>/);
+  assert.match(at("I-71 & Main"), /<p class="sub">via I-71 &amp; Main · leave by 12:34 PM/);
+});
